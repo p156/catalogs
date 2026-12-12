@@ -98,35 +98,103 @@ main{max-width:1240px;margin:0 auto;padding:4px 14px 18px}
 .scrollbar-top b{font-size:13.5px}
 .scrollbar-top span{font-size:12px;color:var(--sub)}
 /* ===== LiquidGlass-style slider core (carousel scrollbar + demo slider share this) =====
-   Fill = the travelled part of the track in a solid colour, the rest stays grey,
-   so the current position reads at a glance. The thumb is a small white glass
-   pill at rest; while held it opens into a wide clear lens. --fill is a percent
-   string set from JS; --stretch/--squash give the velocity squash-and-stretch. */
-:root{ --slider-rest:#d9d9e6; --slider-fill:#3291ff; }
-@media (prefers-color-scheme: dark){ :root{ --slider-rest:#4a4a5f; } }
-html[data-theme="dark"]{ --slider-rest:#4a4a5f; }
-html[data-theme="light"]{ --slider-rest:#d9d9e6; }
+   The blue/grey boundary is ALWAYS at the lens centre:
+        ●------------|
+        (|)-----------|
+   i.e. the track's ends are where the lens centre sits at the
+   minimum/maximum. The track keeps its full width (not narrowed), the lens
+   centre travels the whole width 0 .. 100%, and the fill runs from the
+   track's left end up to that centre. So at #1 the boundary is at the
+   centre and there is no blue at all (the grey track starts at the centre
+   and the lens's left half overhangs past the track end -- that overhang
+   is fine), at #100 the track is blue end to end up to the centre with
+   the lens overhanging on the right, and everywhere in between the
+   boundary crosses the exact middle of the lens. Opening/closing only
+   changes the lens width around that fixed centre -- the centre never
+   eases inward at the ends.
+   The moving part is a keycap-shaped lens overlay mounted on the bar: a
+   small, slightly raised cap with rounded corners (a dished top face,
+   bevelled side walls, a soft drop shadow), solid white at rest, that
+   when grabbed opens into a wide, near-fully-transparent glass keycap
+   while its
+   white fades away (barely any blur, so the track and boundary stay crisp
+   through it) -- the white-to-clear opening is the animation to enjoy, and
+   releasing fades the white back in. There is no inner white bar. The
+   native range thumb is invisible and zero-width, so its centre travel is
+   the full track width and track clicks land where the lens centre goes;
+   grabbing the lens itself drags incrementally, so it never jumps.
+   Fine adjustment: drag the lens while sliding the pointer up/down away
+   from the track to scrub slowly, or use arrow keys for one part at a time.
+   --fillp is the 0..1 position set from JS; --stretch/--squash give the
+   velocity squash-and-stretch. */
+@property --thumb-w{syntax:"<length>";inherits:true;initial-value:52px}
+:root{ --slider-rest:#c2c6da; --slider-fill:#1f8cff; }
+@media (prefers-color-scheme: dark){ :root{ --slider-rest:#55556e; } }
+html[data-theme="dark"]{ --slider-rest:#55556e; }
+html[data-theme="light"]{ --slider-rest:#c2c6da; }
 /* NOTE: selector must outrank the generic demo rule input[type="range"]{width:150px} below,
    otherwise the carousel track collapses to 150px at the left edge. */
-input[type="range"].carousel-range{width:100%;min-height:44px;cursor:grab;padding:0;margin:0;display:block;-webkit-appearance:none;appearance:none;background:transparent;--fill:0%}
+input[type="range"].carousel-range{width:100%;height:44px;min-height:44px;cursor:grab;padding:0;margin:0;display:block;-webkit-appearance:none;appearance:none;background:transparent;--fillp:0}
 input.carousel-range:active{cursor:grabbing}
-input[type="range"].carousel-range::-webkit-slider-runnable-track{height:12px;border-radius:99px;background:linear-gradient(to right,var(--slider-fill) 0 var(--fill),var(--slider-rest) var(--fill) 100%);box-shadow:inset 0 1px 3px rgba(20,20,40,.18)}
-input[type="range"].lg-range::-webkit-slider-runnable-track{height:12px;border-radius:99px;background:linear-gradient(to right,var(--fill-color,var(--slider-fill)) 0 var(--fill,50%),var(--slider-rest) var(--fill,50%) 100%);box-shadow:inset 0 1px 3px rgba(20,20,40,.18)}
-input[type="range"].carousel-range::-webkit-slider-thumb,input[type="range"].lg-range::-webkit-slider-thumb{-webkit-appearance:none;width:52px;height:30px;border-radius:999px;margin-top:-9px;background:linear-gradient(145deg,#ffffff,#edf0f7);border:1px solid rgba(255,255,255,.95);box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 6px 16px rgba(20,20,45,.28),0 1px 4px rgba(20,20,45,.18);transform:scale(var(--stretch,1),var(--squash,1));transition:width .45s cubic-bezier(.34,1.56,.64,1),height .45s cubic-bezier(.34,1.56,.64,1),margin-top .45s cubic-bezier(.34,1.56,.64,1),background .3s,transform .35s cubic-bezier(.34,1.56,.64,1);cursor:grab}
-input[type="range"].carousel-range.is-held::-webkit-slider-thumb,input[type="range"].carousel-range:active::-webkit-slider-thumb,input[type="range"].lg-range.is-held::-webkit-slider-thumb,input[type="range"].lg-range:active::-webkit-slider-thumb{width:96px;height:34px;margin-top:-11px;background:linear-gradient(145deg,rgba(255,255,255,.55),rgba(255,255,255,.16));-webkit-backdrop-filter:blur(6px) saturate(200%);backdrop-filter:blur(6px) saturate(200%);border-color:rgba(255,255,255,.85);box-shadow:0 1px 0 rgba(255,255,255,.85) inset,0 -6px 14px rgba(255,255,255,.28) inset,0 10px 26px rgba(20,20,45,.32);cursor:grabbing}
-input[type="range"].carousel-range::-moz-range-track{height:12px;border-radius:99px;background:var(--slider-rest)}
-input[type="range"].carousel-range::-moz-range-progress{height:12px;border-radius:99px;background:var(--slider-fill)}
-input[type="range"].lg-range::-moz-range-track{height:12px;border-radius:99px;background:var(--slider-rest)}
-input[type="range"].lg-range::-moz-range-progress{height:12px;border-radius:99px;background:var(--fill-color,var(--slider-fill))}
-input[type="range"].carousel-range::-moz-range-thumb,input[type="range"].lg-range::-moz-range-thumb{width:50px;height:28px;border-radius:999px;background:linear-gradient(145deg,#ffffff,#edf0f7);border:1px solid rgba(255,255,255,.95);box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 6px 16px rgba(20,20,45,.28);transform:scale(var(--stretch,1),var(--squash,1));transition:width .45s cubic-bezier(.34,1.56,.64,1),height .45s cubic-bezier(.34,1.56,.64,1),background .3s,transform .35s cubic-bezier(.34,1.56,.64,1)}
-input[type="range"].carousel-range.is-held::-moz-range-thumb,input[type="range"].lg-range.is-held::-moz-range-thumb{width:92px;height:32px;background:linear-gradient(145deg,rgba(255,255,255,.55),rgba(255,255,255,.16))}
+/* the wrap owns the lens width: 52px white pill at rest, opening to the 96px
+   lens while held, around a centre fixed by --fillp. --thumb-w is registered
+   above, so transitioning it here animates the lens width in lockstep; the
+   centre and the fill do not depend on it. */
+.carousel-track-wrap{--thumb-w:52px;--fillp:0;transition:--thumb-w .45s cubic-bezier(.34,1.56,.64,1)}
+.carousel-track-wrap.is-held{--thumb-w:96px}
+/* the visible track is a full-width overlay (see .carousel-track /
+   .lg-track below), so the native track stays transparent */
+input[type="range"].carousel-range::-webkit-slider-runnable-track{height:12px;background:transparent}
+input[type="range"].lg-range{--thumb-w:52px;transition:--thumb-w .45s cubic-bezier(.34,1.56,.64,1)}
+input[type="range"].lg-range::-webkit-slider-runnable-track{height:12px;background:transparent}
+/* full-width track: its ends are where the lens centre sits at min/max, so
+   the fill (width = --fillp of the track) always ends exactly at the centre
+   and the open lens overhangs past the ends there */
+.carousel-track,.lg-track{position:absolute;left:0;right:0;height:12px;border-radius:99px;background:var(--slider-rest);overflow:hidden;box-shadow:inset 0 1px 3px rgba(20,20,40,.18);pointer-events:none}
+.carousel-track{top:54px;transform:translateY(-50%)}
+.lg-track{top:50%;transform:translateY(-50%)}
+.carousel-track i,.lg-track i{display:block;height:100%;width:calc(100%*var(--fillp,0));background:var(--slider-fill)}
+.lg-track i{background:var(--fill-color,var(--slider-fill))}
+/* the native thumb is invisible and zero-width; the visible moving part is
+   the lens overlay below, centred on the value point */
+input[type="range"].carousel-range::-webkit-slider-thumb,input[type="range"].lg-range::-webkit-slider-thumb{-webkit-appearance:none;width:0;height:44px;margin-top:-16px;background:transparent;border:0;box-shadow:none;cursor:grab}
+input[type="range"].carousel-range::-moz-range-track,input[type="range"].lg-range::-moz-range-track{height:12px;background:transparent}
+input[type="range"].carousel-range::-moz-range-progress,input[type="range"].lg-range::-moz-range-progress{height:12px;background:transparent}
+input[type="range"].carousel-range::-moz-range-thumb,input[type="range"].lg-range::-moz-range-thumb{width:0;height:42px;background:transparent;border:0;box-shadow:none}
+/* the lens: the protagonist that moves along the track. Its centre travels
+   the full track width, end to end, and it opens around that centre
+   (overhanging past the track ends at #1 / #100), so the blue/grey
+   boundary -- the fill's tip -- is at the exact middle of the lens at
+   every value. Grabbing the lens drags it directly. */
+.carousel-lens,.lg-lens{position:absolute;left:calc(100%*var(--fillp,0));z-index:2;width:var(--thumb-w);height:34px;border-radius:13px;transform:translate(-50%,-50%) scale(var(--stretch,1),var(--squash,1));transform-origin:50% 82%;border:1px solid rgba(255,255,255,.9);background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,.04) 42%,rgba(20,20,45,.07) 88%,rgba(20,20,45,.13));box-shadow:0 0 0 1px rgba(20,20,45,.10),0 1px 0 rgba(255,255,255,.85) inset,0 -3px 5px rgba(20,20,45,.10) inset,0 7px 16px rgba(20,20,45,.26),0 2px 4px rgba(20,20,45,.18);-webkit-backdrop-filter:blur(.6px) saturate(170%);backdrop-filter:blur(.6px) saturate(170%);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;transition:height .45s cubic-bezier(.34,1.56,.64,1),border-radius .45s cubic-bezier(.34,1.56,.64,1),box-shadow .3s,transform .35s cubic-bezier(.34,1.56,.64,1)}
+/* solid white keycap at rest; grabbing it fades the white away as the cap
+   opens into clear glass, revealing the blue/grey boundary at its centre.
+   Releasing fades the white back in, so the open/close animation is the show.
+   ::before is the white body, ::after the dished top face of the keycap
+   (inset from the bevelled walls, lightest at the top edge) -- the top
+   face stays as a faint glass dish while held, clear enough that the
+   boundary reads crisply through the centre. */
+.carousel-lens{top:54px}
+.lg-lens{top:50%}
+.carousel-lens::before,.lg-lens::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,#ffffff,#eef1f8 58%,#dde3f0);opacity:1;transition:opacity .45s}
+.carousel-lens::after,.lg-lens::after{content:"";position:absolute;inset:3px 4px 7px;border-radius:9px;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.14) 52%,rgba(20,20,45,.05));border:1px solid rgba(255,255,255,.75);box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 -2px 4px rgba(20,20,45,.08) inset,0 1px 2px rgba(20,20,45,.10);pointer-events:none;transition:background .45s,border-color .45s}
+.carousel-track-wrap.is-held .carousel-lens,.lg-track-wrap.is-held .lg-lens{height:38px;border-radius:15px;cursor:grabbing;border-color:rgba(255,255,255,.85);box-shadow:0 0 0 1px rgba(20,20,45,.12),0 1px 0 rgba(255,255,255,.7) inset,0 -4px 7px rgba(20,20,45,.10) inset,0 11px 26px rgba(20,20,45,.30),0 3px 6px rgba(20,20,45,.18)}
+.carousel-track-wrap.is-held .carousel-lens::before,.lg-track-wrap.is-held .lg-lens::before{opacity:.04}
+.carousel-track-wrap.is-held .carousel-lens::after,.lg-track-wrap.is-held .lg-lens::after{background:linear-gradient(180deg,rgba(255,255,255,.30),rgba(255,255,255,.06) 52%,rgba(20,20,45,.04));border-color:rgba(255,255,255,.65)}
+/* no - / + buttons flanking the track; the inline padding is the room the
+   open lens (96px, so 48px each side of its centre) needs to overhang the
+   track ends at #1 / #100 without being clipped by the card */
+.scrollbar-main{display:flex;align-items:center;padding:0 34px}
+.scrollbar-main .carousel-track-wrap{flex:1;min-width:0}
+.scrollbar-hint{margin:7px 0 0;text-align:center;color:var(--sub);font-size:11.5px;line-height:1.6}
+.carousel-track-wrap:focus-within .carousel-lens,.lg-track-wrap:focus-within .lg-lens{box-shadow:0 0 0 3px color-mix(in srgb,var(--slider-fill) 38%,transparent),0 6px 16px rgba(20,20,45,.28)}
 /* current position, stated as a solid high-contrast chip next to the label */
 .scrollbar-top span{font-size:12.5px;color:var(--ink);font-weight:800;background:var(--demo);border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-variant-numeric:tabular-nums;white-space:nowrap}
 /* floating value bubble that rides the thumb while the scrollbar is held / focused */
 .carousel-track-wrap{position:relative;padding-top:32px;margin-top:-8px}
 .carousel-bubble{position:absolute;top:0;left:0;transform:translateX(-50%) translateY(5px) scale(.92);background:var(--ink);color:var(--bg);font-size:12px;font-weight:800;padding:5px 11px;border-radius:999px;white-space:nowrap;pointer-events:none;opacity:0;box-shadow:0 6px 16px rgba(20,20,45,.25);transition:opacity .22s,transform .35s cubic-bezier(.34,1.56,.64,1);z-index:3;font-variant-numeric:tabular-nums}
 .carousel-track-wrap.is-held .carousel-bubble,.carousel-track-wrap:focus-within .carousel-bubble{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}
-.range-ticks{display:flex;justify-content:space-between;font-size:11px;color:var(--sub);font-weight:700;padding:0 2px}
+.range-ticks{display:flex;justify-content:space-between;font-size:11px;color:var(--sub);font-weight:700;padding:0 36px}
 .quick-jump{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
 .quick-jump button{border:1.5px solid var(--line);background:var(--demo);color:var(--ink);border-radius:999px;padding:6px 11px;font-size:12px;font-weight:700;min-height:34px}
 .drag-hint{text-align:center;color:var(--sub);font-size:12px;margin:8px 0 0}
@@ -362,8 +430,7 @@ body.glass-css-fallback .stage-card.is-front .pcard{-webkit-backdrop-filter:blur
 .glass-bulge{transition:transform .5s var(--spring),box-shadow .3s !important}
 .glass-bulge:hover{transform:scale(1.055)}
 .glass-bulge:active{transform:scale(.94)}
-input.carousel-range::-webkit-slider-thumb{background:linear-gradient(145deg,rgba(255,255,255,.95),rgba(255,255,255,.55));-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:2px solid rgba(255,255,255,.9);box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 8px 20px rgba(25,25,50,.3);transition:transform .5s var(--spring)}
-/* (the held lens + velocity stretch on the carousel thumb now live in the slider core rules above) */
+/* (the moving lens for the carousel lives in the slider core rules above) */
 .stage-card.is-far{display:none !important}
 @media(max-width:640px){.tabs{flex-wrap:wrap;overflow-x:visible}}
 @media (prefers-reduced-motion: reduce){
@@ -629,15 +696,19 @@ input.carousel-range::-webkit-slider-thumb{background:linear-gradient(145deg,rgb
 .lg-slider-value{font-size:17px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1}
 .lg-slider-value small{font-size:11px;font-weight:700;color:var(--sub);margin-left:2px}
 .lg-slider-scale{display:flex;justify-content:space-between;font-size:11px;font-weight:700;color:var(--sub);padding:0 2px;margin-top:-6px}
-input[type="range"].lg-range{-webkit-appearance:none;appearance:none;background:transparent;width:100%;height:44px;cursor:grab;padding:0;margin:0;display:block;--fill:30%}
+.lg-track-wrap{position:relative;--thumb-w:52px;--fillp:.3;transition:--thumb-w .45s cubic-bezier(.34,1.56,.64,1)}
+.lg-track-wrap.is-held{--thumb-w:96px}
+input[type="range"].lg-range{-webkit-appearance:none;appearance:none;background:transparent;width:100%;height:44px;cursor:grab;padding:0;margin:0;display:block;--fillp:.3}
 input[type="range"].lg-range:active{cursor:grabbing}
-/* the front card's generic glass-range rules would otherwise wash out the fill:
-   restate track + thumb for the front demo with one more class of specificity */
-.stage-card.is-front .demo input[type="range"].lg-range::-webkit-slider-runnable-track{height:12px;border-radius:99px;background:linear-gradient(to right,var(--fill-color,var(--slider-fill)) 0 var(--fill,50%),var(--slider-rest) var(--fill,50%) 100%);border:0;box-shadow:inset 0 1px 3px rgba(20,20,40,.18)}
-.stage-card.is-front .demo input[type="range"].lg-range::-webkit-slider-thumb{-webkit-appearance:none;width:52px;height:30px;border-radius:999px;margin-top:-9px;background:linear-gradient(145deg,#ffffff,#edf0f7);border:1px solid rgba(255,255,255,.95);box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 6px 16px rgba(20,20,45,.28),0 1px 4px rgba(20,20,45,.18);transform:scale(var(--stretch,1),var(--squash,1));transition:width .45s cubic-bezier(.34,1.56,.64,1),height .45s cubic-bezier(.34,1.56,.64,1),margin-top .45s cubic-bezier(.34,1.56,.64,1),background .3s,transform .35s cubic-bezier(.34,1.56,.64,1)}
-.stage-card.is-front .demo input[type="range"].lg-range.is-held::-webkit-slider-thumb,.stage-card.is-front .demo input[type="range"].lg-range:active::-webkit-slider-thumb{width:96px;height:34px;margin-top:-11px;background:linear-gradient(145deg,rgba(255,255,255,.55),rgba(255,255,255,.16));-webkit-backdrop-filter:blur(6px) saturate(200%);backdrop-filter:blur(6px) saturate(200%);border-color:rgba(255,255,255,.85);box-shadow:0 1px 0 rgba(255,255,255,.85) inset,0 -6px 14px rgba(255,255,255,.28) inset,0 10px 26px rgba(20,20,45,.32)}
+/* the front card's generic glass-range rules would otherwise wash out the
+   track overlay / paint a thumb over the lens: restate both as transparent
+   for the front demo with one more class of specificity */
+.stage-card.is-front .demo input[type="range"].lg-range::-webkit-slider-runnable-track{height:12px;background:transparent;border:0;box-shadow:none}
+.stage-card.is-front .demo input[type="range"].lg-range::-webkit-slider-thumb{-webkit-appearance:none;width:0;height:44px;margin-top:-16px;background:transparent;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.stage-card.is-front .demo input[type="range"].lg-range::-moz-range-track,.stage-card.is-front .demo input[type="range"].lg-range::-moz-range-progress{height:12px;background:transparent;border:0}
+.stage-card.is-front .demo input[type="range"].lg-range::-moz-range-thumb{width:0;height:42px;background:transparent;border:0;box-shadow:none}
 @media (prefers-reduced-motion: reduce){
-  input[type="range"].carousel-range::-webkit-slider-thumb,input[type="range"].lg-range::-webkit-slider-thumb,.carousel-bubble{transition:none !important}
+  input[type="range"].carousel-range::-webkit-slider-thumb,input[type="range"].lg-range::-webkit-slider-thumb,.carousel-bubble,.carousel-lens,.carousel-lens::before,.carousel-lens::after,.lg-lens,.lg-lens::before,.lg-lens::after{transition:none !important}
 }
 
 footer.site{max-width:1180px;margin:0 auto;padding:0 14px 30px;color:var(--sub);font-size:12px;line-height:1.7}
@@ -706,11 +777,16 @@ footer.site{max-width:1180px;margin:0 auto;padding:0 14px 30px;color:var(--sub);
 <div class="carousel-controls">
   <div class="scrollbar-card">
     <div class="scrollbar-top"><b>下のスクロールバーでカルーセルを回す</b><span id="rangeLabel">1 / 100 — ヘッダー</span></div>
-    <div class="carousel-track-wrap" id="carouselTrackWrap">
-      <div class="carousel-bubble" id="carouselBubble" aria-hidden="true">#1 ヘッダー</div>
-      <input class="carousel-range" id="carouselRange" type="range" min="0" max="99" step="0.01" value="0" aria-label="カルーセルを回転させるスクロールバー" />
+    <div class="scrollbar-main">
+      <div class="carousel-track-wrap" id="carouselTrackWrap">
+        <div class="carousel-bubble" id="carouselBubble" aria-hidden="true">#1 ヘッダー</div>
+        <div class="carousel-track" aria-hidden="true"><i></i></div>
+        <input class="carousel-range" id="carouselRange" type="range" min="0" max="99" step="0.01" value="0" aria-label="カルーセルを回転させるスクロールバー" />
+        <div class="carousel-lens" id="carouselLens" aria-hidden="true"></div>
+      </div>
     </div>
     <div class="range-ticks" id="rangeTicks"><span>#1</span><span>#25</span><span>#50</span><span>#75</span><span>#100</span></div>
+    <p class="scrollbar-hint">白いつまみを掴むと透明レンズに開いて、青とグレーの境目がいつもレンズの真ん中に来るよ。掴んだまま上下にずらすとゆっくり微調整できるよ。</p>
     <div class="quick-jump" id="quickJump">
       <button type="button" data-jump="0">#1 ヘッダー</button>
       <button type="button" data-jump="25">#26 ボタン</button>
@@ -860,7 +936,7 @@ var PARTS=[
 {id:32,cat:'input',name:'セレクトボックス',desc:'選択肢から1つ選ぶ入力欄（OS標準の見た目）。',ex:'「セレクトボックスで選ばせて」',demo:'<select class="sel"><option value="">都道府県を選ぶ</option><option>東京都</option><option>大阪府</option><option>北海道</option><option>福岡県</option></select><span class="mini sel-view">まだ選んでいないよ</span>'},
 {id:33,cat:'input',name:'チェックボックス',desc:'複数選べる四角い選択肢。選んだ数が数えられる。',ex:'「チェックボックスで複数選択に」',demo:'<div class="col left" style="gap:2px;width:auto"><label style="display:flex;gap:8px;align-items:center;padding:7px 4px;font-size:13.5px;min-height:38px"><input type="checkbox" class="cbx" style="width:19px;height:19px;accent-color:var(--cat)"> 写真</label><label style="display:flex;gap:8px;align-items:center;padding:7px 4px;font-size:13.5px;min-height:38px"><input type="checkbox" class="cbx" style="width:19px;height:19px;accent-color:var(--cat)"> 動画</label><label style="display:flex;gap:8px;align-items:center;padding:7px 4px;font-size:13.5px;min-height:38px"><input type="checkbox" class="cbx" style="width:19px;height:19px;accent-color:var(--cat)"> 音声</label></div><span class="mini">選択中：<b class="cbx-v">0</b> 件</span>'},
 {id:34,cat:'input',name:'ラジオボタン',desc:'1つだけ選べる丸い選択肢。',ex:'「ラジオボタンで1つだけ選択に」',demo:'<div class="col left" style="gap:2px;width:auto"><label style="display:flex;gap:8px;align-items:center;padding:7px 4px;font-size:13.5px;min-height:38px"><input type="radio" name="rd-34" class="rd" value="新しい順" style="width:19px;height:19px;accent-color:var(--cat)" checked> 新しい順</label><label style="display:flex;gap:8px;align-items:center;padding:7px 4px;font-size:13.5px;min-height:38px"><input type="radio" name="rd-34" class="rd" value="古い順" style="width:19px;height:19px;accent-color:var(--cat)"> 古い順</label><label style="display:flex;gap:8px;align-items:center;padding:7px 4px;font-size:13.5px;min-height:38px"><input type="radio" name="rd-34" class="rd" value="人気順" style="width:19px;height:19px;accent-color:var(--cat)"> 人気順</label></div><span class="mini">並び順：<b class="rd-v">新しい順</b></span>'},
-{id:35,cat:'input',name:'スライダー',desc:'つまみを動かして値を決める。進んだ分だけトラックに色が付き、掴むとつまみがガラスのレンズに開く。文字の大きさが変わるよ。',ex:'「音量はスライダーで調整を」',demo:'<span class="sl-text" style="font-size:16px;font-weight:800;transition:font-size .15s">あいうえお</span><div class="lg-slider"><div class="lg-slider-head"><span class="lg-slider-label">文字サイズ</span><span class="lg-slider-value"><b class="sl-v">16</b><small>px</small></span></div><input type="range" class="lg-range sl" min="10" max="30" value="16" aria-label="文字サイズを変えるスライダー"><div class="lg-slider-scale"><span>10</span><span>30</span></div></div>'},
+{id:35,cat:'input',name:'スライダー',desc:'つまみを動かして値を決める。進んだ分だけトラックに色が付き、掴むとつまみがガラスのレンズに開く。文字の大きさが変わるよ。',ex:'「音量はスライダーで調整を」',demo:'<span class="sl-text" style="font-size:16px;font-weight:800;transition:font-size .15s">あいうえお</span><div class="lg-slider"><div class="lg-slider-head"><span class="lg-slider-label">文字サイズ</span><span class="lg-slider-value"><b class="sl-v">16</b><small>px</small></span></div><div class="lg-track-wrap"><div class="lg-track" aria-hidden="true"><i></i></div><input type="range" class="lg-range sl" min="10" max="30" value="16" aria-label="文字サイズを変えるスライダー"><div class="lg-lens" aria-hidden="true"></div></div><div class="lg-slider-scale"><span>10</span><span>30</span></div></div>'},
 {id:36,cat:'input',name:'ステッパー',desc:'＋と−で数を増減する入力。（手順表示のステッパーとは別物→ #73）',ex:'「人数はステッパーで変更を」',demo:'<div class="row"><button class="btn stp" data-d="-1" type="button" style="border-radius:50%;width:42px;height:42px;padding:0;font-size:18px">−</button><span class="val stp-v" style="font-size:22px;min-width:44px">2</span><button class="btn stp" data-d="1" type="button" style="border-radius:50%;width:42px;height:42px;padding:0;font-size:18px">＋</button></div><span class="mini">人数（1〜8人）</span>'},
 {id:37,cat:'input',name:'検索窓',desc:'文字を入れて探す欄。打つたびに絞り込まれる。',ex:'「上部に検索窓を置いて」',demo:'<input type="text" class="sq" placeholder="🔍 フルーツを検索" style="width:88%"><div class="mini sq-list" style="font-size:12.5px;color:var(--ink);line-height:1.9">🍎 りんご　🍌 バナナ　🍇 ぶどう　🍊 みかん　🍑 もも</div>'},
 {id:38,cat:'input',name:'テキストエリア',desc:'複数行書ける大きな入力欄。文字数カウンタつき。',ex:'「感想はテキストエリアで」',demo:'<textarea class="ta" rows="3" maxlength="60" placeholder="感想を書いてみて…" style="width:92%;resize:vertical"></textarea><span class="mini"><b class="ta-v">0</b> / 60文字</span>'},
@@ -1060,29 +1136,37 @@ function renderTicks(){
     var s=document.createElement('span'); s.textContent='#'+visibleCards[i].dataset.pid; t.appendChild(s);
   });
 }
-/* LiquidGlass slider sync for the carousel scrollbar: the filled part of the
-   track (--fill) always matches the front position, and the bubble that rides
-   the thumb names the part you are on. Cheap writes only: the fill var is set
+/* LiquidGlass slider sync for the carousel scrollbar: --fillp is the front
+   position as a proportion of the full-width track, so the fill's tip (the
+   blue/grey boundary) always sits at the lens centre -- no blue at #1, all
+   blue at #100 -- and the bubble that
+   rides the lens names the part you are on. Cheap writes only: the fill var is set
    every frame, the bubble text/position only when they actually change or
    while the thumb is held. */
 var _syncPid=null;
+var fineScrub=false; // true while the lens drag is in slow (fine-adjust) mode
 function syncCarouselSlider(){
   var N=visibleCards.length;
   var pct=0;
   if(N>1){ var norm=((currentPos%N)+N)%N; pct=norm/(N-1)*100; }
-  rangeEl.style.setProperty('--fill',pct+'%');
-  var b=document.getElementById('carouselBubble'); if(!b||!N) return;
+  rangeEl.style.setProperty('--fillp',String(pct/100));
   var wrap=document.getElementById('carouselTrackWrap');
+  if(wrap) wrap.style.setProperty('--fillp',String(pct/100));
+  var b=document.getElementById('carouselBubble'); if(!b||!N) return;
   var frontIdx=Math.round(((currentPos%N)+N)%N)%N;
   var w=visibleCards[frontIdx]; if(!w) return;
-  if(w.dataset.pid!==_syncPid){
-    _syncPid=w.dataset.pid;
-    b.textContent='#'+w.dataset.pid+' '+w.dataset.name;
+  var syncKey=w.dataset.pid+(fineScrub?'|fine':'');
+  if(syncKey!==_syncPid){
+    _syncPid=syncKey;
+    b.textContent='#'+w.dataset.pid+' '+w.dataset.name+(fineScrub?' ・微調整中':'');
   }
-  var held=wrap&&wrap.classList.contains('is-held');
+  var ww=wrap?wrap.clientWidth:0; if(!ww) return;
+  var lens=document.getElementById('carouselLens');
+  // read the lens centre back from the lens (its left is the centre); the
+  // centre is fixed by the value, opening only widens the lens around it
+  var cx=lens?lens.offsetLeft:((pct/100)*ww);
+  var held=wrap.classList.contains('is-held');
   if(held||document.activeElement===rangeEl){
-    var ww=wrap?wrap.clientWidth:0; if(!ww) return;
-    var cx=48+(pct/100)*(ww-96); // centre of the 96px lens thumb
     var half=(b.offsetWidth||90)/2+4;
     b.style.left=Math.max(half,Math.min(ww-half,cx))+'px';
   }
@@ -1140,12 +1224,19 @@ window.__goToPartId=function(id){
 // scrollbar drives rotation
 var trackWrap=document.getElementById('carouselTrackWrap');
 var lastRangeVal=0;
+var bubbleRaf=null;
+function followBubble(){
+  if(bubbleRaf) cancelAnimationFrame(bubbleRaf);
+  var t0=performance.now();
+  function step(t){ syncCarouselSlider(); if(t-t0<560){ bubbleRaf=requestAnimationFrame(step); } else { bubbleRaf=null; } }
+  bubbleRaf=requestAnimationFrame(step);
+}
 function setRangeHeld(on){
   rangeActive=on;
   rangeEl.classList.toggle('is-held',on);
   if(trackWrap) trackWrap.classList.toggle('is-held',on);
-  if(!on){ rangeEl.style.setProperty('--stretch','1'); rangeEl.style.setProperty('--squash','1'); }
-  if(on) syncCarouselSlider();
+  if(!on){ rangeEl.style.setProperty('--stretch','1'); rangeEl.style.setProperty('--squash','1'); if(trackWrap){ trackWrap.style.setProperty('--stretch','1'); trackWrap.style.setProperty('--squash','1'); } }
+  syncCarouselSlider(); followBubble();
 }
 rangeEl.addEventListener('pointerdown',function(){ lastRangeVal=parseFloat(rangeEl.value)||0; setRangeHeld(true); });
 rangeEl.addEventListener('focus',function(){ setRangeHeld(true); });
@@ -1158,10 +1249,70 @@ rangeEl.addEventListener('input',function(){
   var s=Math.min(1.3,1+dv*0.05);
   rangeEl.style.setProperty('--stretch',s.toFixed(3));
   rangeEl.style.setProperty('--squash',(1/Math.sqrt(s)).toFixed(3));
+  if(trackWrap){ trackWrap.style.setProperty('--stretch',s.toFixed(3)); trackWrap.style.setProperty('--squash',(1/Math.sqrt(s)).toFixed(3)); }
   // direct mapping: the slider value IS the position in the visible list (no offset copies)
   currentPos=v; targetPos=currentPos; layoutCarousel();
 });
 rangeEl.addEventListener('change',function(){ setRangeHeld(false); animateToRaw(Math.round(currentPos)); });
+/* grabbing the lens itself drags the lens. Movement is incremental (deltas
+   from the last pointer position), so the lens never jumps, even when grabbed
+   near its edge. Fine adjustment: sliding the pointer up/down away from the
+   track while holding the lens slows the scrub down (like fine video seeking),
+   so one part at a time is easy to land on even on a narrow phone track; the
+   bubble says 微調整中 while slowed. The blue/grey boundary stays at the
+   lens centre the whole time, so the exact position is visible through it. */
+var lensEl=document.getElementById('carouselLens');
+var lensDrag=null;
+if(lensEl){
+  lensEl.addEventListener('pointerdown',function(e){
+    if(e.button!==undefined&&e.button>0) return;
+    if(!trackWrap||visibleCards.length<2) return;
+    var rect=trackWrap.getBoundingClientRect(); var ww=rect.width; if(ww<=52) return;
+    var v=parseFloat(rangeEl.value)||0;
+    lensDrag={id:e.pointerId,lastX:e.clientX,startY:e.clientY,value:v};
+    try{ lensEl.setPointerCapture(e.pointerId); }catch(err){}
+    lastRangeVal=v; setRangeHeld(true);
+    rangeEl.focus({preventScroll:true});
+    e.preventDefault();
+  });
+  lensEl.addEventListener('pointermove',function(e){
+    if(!lensDrag||e.pointerId!==lensDrag.id||!trackWrap) return;
+    var rect=trackWrap.getBoundingClientRect(); var ww=rect.width; if(ww<=52) return;
+    var max=parseFloat(rangeEl.max)||0; if(max<=0) return;
+    var dy=Math.abs(e.clientY-lensDrag.startY);
+    var factor=dy<24?1:(dy<64?0.3:0.1);
+    var wasFine=fineScrub;
+    fineScrub=factor<1;
+    var dx=e.clientX-lensDrag.lastX; lensDrag.lastX=e.clientX;
+    lensDrag.value=Math.max(0,Math.min(max,lensDrag.value+(dx/Math.max(40,ww))*max*factor));
+    rangeEl.value=String(lensDrag.value);
+    rangeEl.dispatchEvent(new Event('input',{bubbles:true}));
+    if(wasFine!==fineScrub) syncCarouselSlider();
+  });
+  function endLensDrag(e){
+    if(!lensDrag||e.pointerId!==lensDrag.id) return;
+    lensDrag=null; fineScrub=false;
+    rangeEl.dispatchEvent(new Event('change',{bubbles:true}));
+    syncCarouselSlider();
+  }
+  lensEl.addEventListener('pointerup',endLensDrag);
+  lensEl.addEventListener('pointercancel',endLensDrag);
+}
+/* fine adjustment, one part at a time: arrow keys on the focused slider */
+(function(){
+  function stepBy(d){ animateToRaw(Math.round(currentPos)+d); }
+  rangeEl.addEventListener('keydown',function(e){
+    var d=0;
+    if(e.key==='ArrowRight'||e.key==='ArrowUp') d=1;
+    else if(e.key==='ArrowLeft'||e.key==='ArrowDown') d=-1;
+    else if(e.key==='PageUp') d=10;
+    else if(e.key==='PageDown') d=-10;
+    else if(e.key==='Home'){ e.preventDefault(); setRangeHeld(true); animateToRaw(0); return; }
+    else if(e.key==='End'){ e.preventDefault(); setRangeHeld(true); animateToRaw(Math.max(0,visibleCards.length-1)); return; }
+    if(!d) return;
+    e.preventDefault(); setRangeHeld(true); stepBy(d);
+  });
+})();
 window.addEventListener('resize',function(){ syncCarouselSlider(); },{passive:true});
 // prev / next
 document.getElementById('prevBtn').addEventListener('click',function(){ animateToRaw(Math.round(currentPos)-1); });
@@ -1246,19 +1397,23 @@ function $(root,sel){ return root.querySelector(sel); }
 function $$(root,sel){ return Array.prototype.slice.call(root.querySelectorAll(sel)); }
 function demo(id){ return document.querySelector('.demo[data-id="'+id+'"]'); }
 
-/* LiquidGlass range helper: keeps --fill (the coloured, travelled part of the
+/* LiquidGlass range helper: keeps --fillp (the coloured, travelled part of the
    track) in sync with the value, opens the thumb into its lens while held or
    focused, and adds the velocity squash-and-stretch. Used by the demo slider. */
 function initLgRange(input){
   if(!input) return;
+  var wrap=input.closest?input.closest('.lg-track-wrap'):null;
   var lastV=parseFloat(input.value)||0;
   function sync(){
     var min=parseFloat(input.min)||0, max=parseFloat(input.max)||100, v=parseFloat(input.value)||0;
-    input.style.setProperty('--fill',(max>min?((v-min)/(max-min)*100):0)+'%');
+    var p=String(max>min?((v-min)/(max-min)):0);
+    input.style.setProperty('--fillp',p);
+    if(wrap) wrap.style.setProperty('--fillp',p);
   }
   function held(on){
     input.classList.toggle('is-held',on);
-    if(!on){ input.style.setProperty('--stretch','1'); input.style.setProperty('--squash','1'); }
+    if(wrap) wrap.classList.toggle('is-held',on);
+    if(!on){ input.style.setProperty('--stretch','1'); input.style.setProperty('--squash','1'); if(wrap){ wrap.style.setProperty('--stretch','1'); wrap.style.setProperty('--squash','1'); } }
   }
   input.addEventListener('input',function(){
     sync();
@@ -1266,6 +1421,7 @@ function initLgRange(input){
     var s=Math.min(1.3,1+dv*0.05);
     input.style.setProperty('--stretch',s.toFixed(3));
     input.style.setProperty('--squash',(1/Math.sqrt(s)).toFixed(3));
+    if(wrap){ wrap.style.setProperty('--stretch',s.toFixed(3)); wrap.style.setProperty('--squash',(1/Math.sqrt(s)).toFixed(3)); }
   });
   input.addEventListener('pointerdown',function(){ held(true); });
   window.addEventListener('pointerup',function(){ if(document.activeElement!==input) held(false); });
@@ -1273,6 +1429,35 @@ function initLgRange(input){
   input.addEventListener('focus',function(){ held(true); });
   input.addEventListener('blur',function(){ held(false); });
   input.addEventListener('change',function(){ held(false); });
+  // grabbing the demo lens drags it incrementally (no jump when grabbed
+  // off-centre); the centre travel is the wrap's full width, end to end
+  var lens=wrap?wrap.querySelector('.lg-lens'):null, drag=null;
+  if(lens){
+    lens.addEventListener('pointerdown',function(e){
+      if(e.button!==undefined&&e.button>0) return;
+      drag={id:e.pointerId,lastX:e.clientX,value:parseFloat(input.value)||0};
+      try{ lens.setPointerCapture(e.pointerId); }catch(err){}
+      lastV=drag.value; held(true);
+      input.focus({preventScroll:true});
+      e.preventDefault();
+    });
+    lens.addEventListener('pointermove',function(e){
+      if(!drag||e.pointerId!==drag.id||!wrap) return;
+      var ww=wrap.getBoundingClientRect().width; if(ww<=0) return;
+      var min=parseFloat(input.min)||0, max=parseFloat(input.max)||100;
+      var dx=e.clientX-drag.lastX; drag.lastX=e.clientX;
+      drag.value=Math.max(min,Math.min(max,drag.value+(dx/ww)*(max-min)));
+      input.value=String(drag.value);
+      input.dispatchEvent(new Event('input',{bubbles:true}));
+    });
+    function endDrag(e){
+      if(!drag||e.pointerId!==drag.id) return;
+      drag=null;
+      input.dispatchEvent(new Event('change',{bubbles:true}));
+    }
+    lens.addEventListener('pointerup',endDrag);
+    lens.addEventListener('pointercancel',endDrag);
+  }
   sync();
 }
 /* 3 sidebar */
