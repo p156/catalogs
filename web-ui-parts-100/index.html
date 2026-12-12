@@ -31,13 +31,17 @@ input,select,textarea{font-family:inherit}
 .topbar-in{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 14px;height:52px;display:flex;align-items:center;gap:10px}
 h1{font-size:15px;margin:0;letter-spacing:.02em;white-space:nowrap}
 h1 .n{color:var(--pink)}
+.back-link{flex:none;display:inline-flex;align-items:center;min-height:36px;padding:6px 12px;border:1.5px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font-size:12.5px;font-weight:800;text-decoration:none;white-space:nowrap}
+.back-link:hover{border-color:var(--pink);color:var(--pink)}
+.back-link:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+footer.site .back-link{margin-top:6px}
 .bar-front{flex:1;min-width:0;font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:var(--glass-bg-strong,rgba(255,255,255,.84));border:1px solid var(--glass-stroke,rgba(255,255,255,.65));border-radius:999px;padding:6px 13px;box-shadow:0 1px 0 var(--glass-inner,rgba(255,255,255,.5)) inset,0 4px 12px rgba(25,25,50,.07);-webkit-backdrop-filter:blur(12px) saturate(170%);backdrop-filter:blur(12px) saturate(170%)}
 .bar-front .bf-cat{color:var(--sub);font-weight:700;font-size:11.5px;margin-left:6px}
 .touched{flex:none;font-size:11.5px;font-weight:700;background:var(--pink-bg);color:var(--pink);border-radius:999px;padding:5px 10px;white-space:nowrap}
 html[data-cat="input"] .touched{background:var(--green-bg);color:var(--green)}
 .bar-progress{position:absolute;left:0;right:0;bottom:0;height:3px;background:color-mix(in srgb,var(--line) 55%,transparent);z-index:2}
 .bar-progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#e7548c,#f59e4c,#1f9d74,#2f7fc4,#7c5cc9);transition:width .5s ease}
-@media(max-width:640px){h1{font-size:13.5px}.bar-front{font-size:12px;padding:5px 10px}.bar-front .bf-cat{display:none}.touched{font-size:10.5px;padding:4px 8px}}
+@media(max-width:640px){.topbar-in{height:auto;min-height:52px;padding:8px 14px 10px;flex-wrap:wrap;row-gap:6px}h1{font-size:13.5px}.bar-front{order:4;flex:1 1 100%;font-size:12px;padding:5px 10px;text-align:center}.touched{margin-left:auto;font-size:10.5px;padding:4px 8px}}
 /* ===== intro (not sticky : scrolls away) ===== */
 .intro{max-width:1180px;margin:0 auto;padding:14px 2px 2px}
 .lead{font-size:12.5px;color:var(--sub);margin:0}
@@ -729,6 +733,7 @@ footer.site{max-width:1180px;margin:0 auto;padding:0 14px 30px;color:var(--sub);
 <header class="topbar">
   <canvas class="glass-gl-header" id="glassHeaderCanvas" aria-hidden="true"></canvas>
   <div class="topbar-in">
+    <a class="back-link" href="https://p156.github.io/catalogs/" aria-label="図鑑の入口に戻る">← 入口</a>
     <h1>Web UIパーツ図鑑 <span class="n">100</span></h1>
     <span class="bar-front" id="barFront" aria-live="polite">#1 ヘッダー<span class="bf-cat" id="barFrontCat">基本・レイアウト</span></span>
     <span class="touched" id="touchedLabel">触ったパーツ 0 / 100</span>
@@ -799,6 +804,7 @@ footer.site{max-width:1180px;margin:0 auto;padding:0 14px 30px;color:var(--sub);
 
 <footer class="site">
   <p>元ネタ：Web UIパーツ100選（@ojigineko_tips／元は @my__take の48選を拡張）。この図鑑は各パーツを実際に操作できるよう再構成した学習用ページです。「ステッパー」はこの100選では数値の＋−入力（#36）、手順表示は「ステップ・ウィザード」（#73）として分けています。</p>
+  <p><a class="back-link" href="https://p156.github.io/catalogs/">← 入口に戻る</a></p>
 </footer>
 
 <button class="to-top" id="toTop" type="button" aria-label="トップへ戻る">↑</button>
