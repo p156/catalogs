@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Catalogs — 図鑑の本棚</title>
+<style>
+  :root { --ink:#3a2f28; --paper:#f6efe3; --card:#fffdf7; --accent:#b7793f; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:"Hiragino Sans","Noto Sans JP",sans-serif; color:var(--ink);
+    background:var(--paper);
+    background-image:radial-gradient(circle at 20% 10%, #fff8 0 2px, transparent 3px),
+      radial-gradient(circle at 80% 30%, #0001 0 2px, transparent 3px);
+    min-height:100vh; }
+  /* クローシュ・イントロ（Event-searchと同じ感じ） */
+  #intro { position:fixed; inset:0; z-index:50; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; background:var(--paper);
+    cursor:pointer; transition:opacity .6s; }
+  #intro.done { opacity:0; pointer-events:none; }
+  .cloche { font-size:96px; line-height:1; transition:transform 1s cubic-bezier(.2,.9,.3,1.2), opacity .8s; }
+  #intro.open .cloche { transform:translateY(-70px) rotate(-14deg) scale(1.15); opacity:0; }
+  .intro-logo { font-size:40px; font-weight:800; letter-spacing:.14em; opacity:0; transform:translateY(14px);
+    transition:opacity .7s .35s, transform .7s .35s; }
+  #intro.open .intro-logo { opacity:1; transform:none; }
+  .intro-sub { margin-top:8px; font-size:13px; opacity:0; transition:opacity .7s .6s; }
+  #intro.open .intro-sub { opacity:.75; }
+  .intro-skip { position:absolute; bottom:28px; font-size:12px; opacity:.55; }
+  header { max-width:860px; margin:0 auto; padding:28px 20px 0; display:flex; align-items:baseline; gap:12px; }
+  header h1 { font-size:24px; letter-spacing:.1em; }
+  header p { font-size:13px; opacity:.7; }
+  main { max-width:860px; margin:0 auto; padding:20px; }
+  /* 食品表示パロディのラベル表（ホームだけ） */
+  .label { border:2px solid var(--ink); background:var(--card); margin:18px 0 26px;
+    box-shadow:4px 4px 0 #0002; }
+  .label h2 { font-size:13px; letter-spacing:.2em; text-align:center; padding:8px;
+    border-bottom:2px solid var(--ink); }
+  .label table { width:100%; border-collapse:collapse; font-size:14px; }
+  .label th, .label td { padding:9px 12px; border-top:1px solid #0003; text-align:left; }
+  .label th { width:7em; font-weight:600; white-space:nowrap; }
+  .cards { display:grid; gap:16px; }
+  .card { display:block; background:var(--card); border:2px solid var(--ink); border-radius:14px;
+    padding:20px; text-decoration:none; color:inherit; box-shadow:4px 4px 0 #0002;
+    transition:transform .15s, box-shadow .15s; }
+  .card:hover { transform:translate(-2px,-2px); box-shadow:6px 6px 0 #0002; }
+  .card .tag { display:inline-block; font-size:11px; letter-spacing:.1em; background:#efe3c8;
+    border:1px solid var(--accent); border-radius:99px; padding:3px 10px; margin-bottom:8px; }
+  .card h3 { font-size:19px; margin-bottom:6px; }
+  .card p { font-size:14px; line-height:1.7; opacity:.85; }
+  .card .meta { margin-top:10px; font-size:12px; opacity:.6; }
+  .coming { opacity:.55; }
+  footer { max-width:860px; margin:0 auto; padding:24px 20px 40px; font-size:12px; line-height:1.8; opacity:.65; }
+</style>
+</head>
+<body>
+<div id="intro" onclick="this.classList.add('done')">
+  <div class="cloche">🛎️</div>
+  <div class="intro-logo">Catalogs</div>
+  <div class="intro-sub">図鑑の本棚</div>
+  <div class="intro-skip">タップでスキップ</div>
+</div>
+
+<header>
+  <h1>Catalogs</h1>
+  <p>図鑑の本棚</p>
+</header>
+
+<main>
+  <div class="label">
+    <h2>表 示</h2>
+    <table>
+      <tr><th>品名</th><td>図鑑いろいろ</td></tr>
+      <tr><th>内容量</th><td>1冊ずつ増えていきます</td></tr>
+      <tr><th>保存方法</th><td>本棚の中に。気が向いたときに開く。</td></tr>
+    </table>
+  </div>
+
+  <div class="cards">
+    <a class="card" href="web-ui-parts-100/">
+      <span class="tag">WEB UI</span>
+      <h3>Web UIパーツ図鑑</h3>
+      <p>Web UIのパーツ100個を、実際に触って動きを確認できる図鑑。3Dカルーセルで1枚ずつ大きく試せる。</p>
+      <div class="meta">100パーツ ・ 検索 / ⌘K / 触った数カウント付き</div>
+    </a>
+    <div class="card coming">
+      <span class="tag">COMING SOON</span>
+      <h3>次の図鑑はここに</h3>
+      <p>UI以外の図鑑も、できたらこの本棚に並べていきます。</p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  個人製作・運営のページです。情報収集にAIを使用しているため、間違いや漏れがある場合があります。更新・メンテナンスは不定期です。
+</footer>
+
+<script>
+  // クローシュが開いてロゴをお披露目 → タップでスキップ
+  setTimeout(() => document.getElementById('intro').classList.add('open'), 350);
+  setTimeout(() => document.getElementById('intro').classList.add('done'), 2600);
+</script>
+</body>
+</html>
