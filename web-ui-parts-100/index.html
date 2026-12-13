@@ -555,10 +555,10 @@ body.glass-css-fallback .stage-card.is-front .pcard{-webkit-backdrop-filter:blur
   box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 0 0 3px color-mix(in srgb,var(--cat) 32%,transparent),0 10px 22px rgba(25,25,50,.14);
 }
 /* --- range : the thumb is a glass lens --- */
-.stage-card.is-front .demo input[type="range"]{height:36px}
+.stage-card.is-front .demo input[type="range"]{-webkit-appearance:none;appearance:none;height:36px;background:transparent}
 .stage-card.is-front .demo input[type="range"]::-webkit-slider-runnable-track{height:10px;border-radius:99px;background:rgba(255,255,255,.42);border:1px solid rgba(255,255,255,.55);box-shadow:0 1px 0 rgba(255,255,255,.5) inset}
 .stage-card.is-front .demo input[type="range"]::-webkit-slider-thumb{
-  -webkit-appearance:none;width:30px;height:30px;border-radius:50%;margin-top:-11px;
+  -webkit-appearance:none;width:30px;height:30px;border-radius:50%;margin-top:-10px;
   background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(255,255,255,.5));
   -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
   border:2px solid rgba(255,255,255,.92);
