@@ -498,7 +498,7 @@ body.glass-css-fallback .stage-card.is-front .pcard{-webkit-backdrop-filter:blur
   transition:transform .5s var(--spring),background .25s,box-shadow .3s;
 }
 .stage-card.is-front .demo .chipbtn::before{
-  content:"";position:absolute;inset:0;pointer-events:none;
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
   background:radial-gradient(90px 46px at var(--mx,30%) var(--my,0%),rgba(255,255,255,.24),transparent 65%);
 }
 .stage-card.is-front .demo .chipbtn:hover{transform:scale(1.05)}
@@ -507,8 +507,9 @@ body.glass-css-fallback .stage-card.is-front .pcard{-webkit-backdrop-filter:blur
   background:color-mix(in srgb,var(--cat) 86%,rgba(255,255,255,.14));color:#fff;border-color:rgba(255,255,255,.55);
   text-shadow:0 1px 2px rgba(0,0,0,.18);
 }
-/* バッジ(#54)はベルの右上に飛び出すので、ガラスのchipbtnのoverflow:hiddenで切れないよう可視に */
-.stage-card.is-front .demo .chipbtn.bd-bell{overflow:visible}
+/* バッジ(#54)はベルの右上に飛び出すので、ガラスのchipbtnのoverflow:hiddenで切れないよう可視に。
+   ただしoverflow:visibleにするとbackdrop-filterが丸に沿わず四角く出るため、このボタンだけぼかしを切る */
+.stage-card.is-front .demo .chipbtn.bd-bell{overflow:visible;-webkit-backdrop-filter:none;backdrop-filter:none}
 /* --- toggle : glass track + glass lens thumb --- */
 .stage-card.is-front .demo .switch .tr{
   background:rgba(255,255,255,.55);
