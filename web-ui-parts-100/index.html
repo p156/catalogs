@@ -604,10 +604,7 @@ body.glass-css-fallback .stage-card.is-front .pcard{-webkit-backdrop-filter:blur
   box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 6px 16px rgba(25,25,50,.1);
 }
 @media (prefers-color-scheme: dark){
-  .stage-card.is-front .demo .acc,
-  .stage-card.is-front .demo .dropzone,
-  .stage-card.is-front .demo .paywall,
-  .stage-card.is-front .demo .inf-scroll{background:rgba(52,52,72,.88)}
+  .stage-card.is-front .demo .acc{background:rgba(52,52,72,.88)}
 }
 .stage-card.is-front .demo .pbar{
   background:rgba(255,255,255,.4);border:1px solid rgba(255,255,255,.5);
@@ -624,6 +621,12 @@ body.glass-css-fallback .stage-card.is-front .pcard{-webkit-backdrop-filter:blur
   -webkit-backdrop-filter:blur(12px) saturate(170%);backdrop-filter:blur(12px) saturate(170%);
   border-color:rgba(255,255,255,.6);
   box-shadow:0 1px 0 rgba(255,255,255,.55) inset;
+}
+/* ダーク用は白ガラスのルールの後ろに置くこと（同じ詳細度なので後勝ち） */
+@media (prefers-color-scheme: dark){
+  .stage-card.is-front .demo .dropzone,
+  .stage-card.is-front .demo .paywall,
+  .stage-card.is-front .demo .inf-scroll{background:rgba(52,52,72,.88)}
 }
 .stage-card.is-front .demo .fab-main{
   background:color-mix(in srgb,var(--cat) 88%,rgba(255,255,255,.12)) !important;
