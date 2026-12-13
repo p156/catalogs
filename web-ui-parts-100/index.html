@@ -557,7 +557,7 @@ body.glass-css-fallback .stage-card.is-front .pcard{-webkit-backdrop-filter:blur
 }
 /* --- range : the thumb is a glass lens --- */
 .stage-card.is-front .demo input[type="range"]{-webkit-appearance:none;appearance:none;height:36px;background:transparent}
-.stage-card.is-front .demo input[type="range"]::-webkit-slider-runnable-track{height:10px;border-radius:99px;background:rgba(255,255,255,.42);border:1px solid rgba(255,255,255,.55);box-shadow:0 1px 0 rgba(255,255,255,.5) inset}
+.stage-card.is-front .demo input[type="range"]::-webkit-slider-runnable-track{height:10px;border-radius:99px;background:rgba(25,25,60,.16);border:1px solid rgba(20,20,50,.28);box-shadow:0 1px 0 rgba(255,255,255,.5) inset}
 .stage-card.is-front .demo input[type="range"]::-webkit-slider-thumb{
   -webkit-appearance:none;width:30px;height:30px;border-radius:50%;margin-top:-10px;
   background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(255,255,255,.5));
@@ -573,7 +573,12 @@ body.glass-css-fallback .stage-card.is-front .pcard{-webkit-backdrop-filter:blur
   border:2px solid rgba(255,255,255,.92);
   box-shadow:0 1px 0 rgba(255,255,255,.95) inset,0 8px 18px rgba(25,25,50,.3);
 }
-.stage-card.is-front .demo input[type="range"]::-moz-range-track{height:10px;border-radius:99px;background:rgba(255,255,255,.42);border:1px solid rgba(255,255,255,.55)}
+.stage-card.is-front .demo input[type="range"]::-moz-range-track{height:10px;border-radius:99px;background:rgba(25,25,60,.16);border:1px solid rgba(20,20,50,.28)}
+/* トラックの白はダーク用。ライトでは白背景に同化して線が見えないため上では濃色にし、ここで白に戻す（後勝ち） */
+@media (prefers-color-scheme: dark){
+  .stage-card.is-front .demo input[type="range"]::-webkit-slider-runnable-track{background:rgba(255,255,255,.42);border-color:rgba(255,255,255,.55)}
+  .stage-card.is-front .demo input[type="range"]::-moz-range-track{background:rgba(255,255,255,.42);border-color:rgba(255,255,255,.55)}
+}
 /* --- mini tabs : travelling glass lens for the selected segment --- */
 .stage-card.is-front .demo .minitabs{
   background:rgba(255,255,255,.52);
