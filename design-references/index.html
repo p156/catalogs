@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>デザイン参考サイト図鑑 — Catalogs</title>
+<style>
+  :root { --ink:#3a2f28; --paper:#f6efe3; --card:#fffdf7; --accent:#b7793f; --line:#3a2f28; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:"Hiragino Sans","Noto Sans JP",sans-serif; color:var(--ink);
+    background:var(--paper);
+    background-image:radial-gradient(circle at 20% 10%, #fff8 0 2px, transparent 3px),
+      radial-gradient(circle at 80% 30%, #0001 0 2px, transparent 3px);
+    min-height:100vh; }
+  .topbar { max-width:860px; margin:0 auto; padding:18px 20px 0; display:flex; align-items:baseline; gap:14px; }
+  .back-link { font-size:13px; font-weight:700; color:var(--ink); text-decoration:none;
+    border:1.5px solid var(--line); border-radius:99px; padding:5px 12px; background:var(--card); white-space:nowrap; }
+  .back-link:hover { background:#efe3c8; }
+  .topbar h1 { font-size:22px; letter-spacing:.08em; }
+  main { max-width:860px; margin:0 auto; padding:16px 20px 20px; }
+  .lead { font-size:14px; line-height:1.9; margin:6px 0 4px; }
+  .lead b { background:#efe3c8; padding:0 4px; border-radius:4px; }
+  .source { font-size:12px; opacity:.65; margin-bottom:22px; }
+  .source a { color:inherit; }
+  .cards { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  @media (max-width:640px){ .cards { grid-template-columns:1fr; } }
+  .card { display:block; background:var(--card); border:2px solid var(--line); border-radius:14px;
+    padding:18px 20px; text-decoration:none; color:inherit; box-shadow:4px 4px 0 #0002;
+    transition:transform .15s, box-shadow .15s; }
+  .card:hover { transform:translate(-2px,-2px); box-shadow:6px 6px 0 #0002; }
+  .card .tag { display:inline-block; font-size:11px; letter-spacing:.1em; background:#efe3c8;
+    border:1px solid var(--accent); border-radius:99px; padding:3px 10px; margin-bottom:8px; }
+  .card h3 { font-size:18px; margin-bottom:2px; }
+  .card .url { font-size:13px; color:var(--accent); font-weight:700; margin-bottom:8px; word-break:break-all; }
+  .card p { font-size:14px; line-height:1.7; opacity:.85; }
+  .card .meta { margin-top:10px; font-size:12px; opacity:.6; }
+  .card .rel { margin-top:6px; font-size:12px; opacity:.6; }
+  .card .rel a { color:inherit; }
+  .prompt { margin-top:28px; background:var(--card); border:2px solid var(--line); border-radius:14px;
+    padding:20px; box-shadow:4px 4px 0 #0002; }
+  .prompt h2 { font-size:17px; margin-bottom:6px; }
+  .prompt p { font-size:13px; line-height:1.8; opacity:.85; margin-bottom:12px; }
+  .prompt pre { white-space:pre-wrap; word-break:break-word; font-family:ui-monospace,Menlo,Consolas,monospace;
+    font-size:13.5px; line-height:1.8; background:#f3ead7; border:1px solid #0002; border-radius:10px;
+    padding:14px 16px; }
+  .copy-btn { margin-top:12px; font-size:13px; font-weight:700; color:#fff; background:var(--accent);
+    border:2px solid var(--line); border-radius:99px; padding:8px 18px; cursor:pointer; }
+  .copy-btn:active { transform:scale(.96); }
+  footer { max-width:860px; margin:0 auto; padding:24px 20px 40px; font-size:12px; line-height:1.8; opacity:.65; }
+  footer a { color:inherit; }
+  @media (prefers-color-scheme: dark){
+    :root { --ink:#f0ead9; --paper:#23232e; --card:#2e2e3d; --accent:#d9a05b; --line:#8a7f6d; }
+    body { background-image:radial-gradient(circle at 20% 10%, #fff1 0 2px, transparent 3px),
+      radial-gradient(circle at 80% 30%, #0003 0 2px, transparent 3px); }
+    .card .tag, .lead b { background:#4a3d2c; }
+    .back-link:hover { background:#4a3d2c; }
+    .prompt pre { background:#23232e; }
+  }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <a class="back-link" href="https://p156.github.io/catalogs/">← 入口</a>
+  <h1>デザイン参考サイト図鑑</h1>
+</div>
+
+<main>
+  <p class="lead">Museで作るウェブがどれも同じに見えるのは、<b>Museの問題ではなく、与える参考資料の問題</b>。デザインの参考になる6つのサイトを集めた図鑑です。サイトを作るとき、ClaudeやMuseにこの6サイトを参考資料として渡すと、汎用的なAIテンプレート風にならない。</p>
+  <p class="source">出典：Dario（@dariosolenne）のX投稿（2026-12-19）<a href="https://x.com/dariosolenne/status/2134290350441173488" target="_blank" rel="noopener">https://x.com/dariosolenne/status/2134290350441173488</a></p>
+
+  <div class="cards">
+    <a class="card" href="https://styles.refero.design" target="_blank" rel="noopener">
+      <span class="tag">スタイル</span>
+      <h3>styles.refero.design</h3>
+      <div class="url">styles.refero.design</div>
+      <p>2,000件以上の実際のデザインと、それぞれのDESIGN.md（スタイル）。実デザインのスタイルをそのまま参考にできる。</p>
+      <div class="meta">2,000件以上の実デザイン ・ DESIGN.md付き</div>
+    </a>
+    <a class="card" href="https://reactbits.dev" target="_blank" rel="noopener">
+      <span class="tag">アニメーション</span>
+      <h3>reactbits.dev</h3>
+      <div class="url">reactbits.dev</div>
+      <p>React向け無料コンポーネント200件以上。動きのあるコンポーネント集で、アニメーションの参考に。</p>
+      <div class="meta">無料 ・ 200件以上</div>
+    </a>
+    <a class="card" href="https://scrolltide.co" target="_blank" rel="noopener">
+      <span class="tag">3Dとスクロール</span>
+      <h3>scrolltide.co</h3>
+      <div class="url">scrolltide.co</div>
+      <p>3Dやスクロール演出のプロンプト集。コピー＆ペーストで使える。</p>
+      <div class="meta">一部有料</div>
+    </a>
+    <a class="card" href="https://landingfolio.com" target="_blank" rel="noopener">
+      <span class="tag">ランディング</span>
+      <h3>landingfolio.com</h3>
+      <div class="url">landingfolio.com</div>
+      <p>ランディングページの事例多数。ページ全体の構成や見せ方の参考に。</p>
+      <div class="meta">事例多数</div>
+    </a>
+    <a class="card" href="https://navbar.gallery" target="_blank" rel="noopener">
+      <span class="tag">メニュー</span>
+      <h3>navbar.gallery</h3>
+      <div class="url">navbar.gallery</div>
+      <p>よくできたナビゲーションバー集。メニューの実例を見比べられる。</p>
+      <div class="meta">ナビの実例集</div>
+      <div class="rel">関連：<a href="../web-ui-parts-100/">Web UIパーツ図鑑</a> #1 ヘッダー・#8 メガメニュー</div>
+    </a>
+    <a class="card" href="https://cta.gallery" target="_blank" rel="noopener">
+      <span class="tag">ボタン</span>
+      <h3>cta.gallery</h3>
+      <div class="url">cta.gallery</div>
+      <p>登録・購読・購入用のCTA集。ボタンの文言や見せ方の実例。</p>
+      <div class="meta">CTAの実例集</div>
+      <div class="rel">関連：<a href="../web-ui-parts-100/">Web UIパーツ図鑑</a> #26 ボタン</div>
+    </a>
+  </div>
+
+  <section class="prompt">
+    <h2>Claudeに渡すプロンプト</h2>
+    <p>上の6サイトのリンクと一緒に、ClaudeやMuseにこのプロンプトを渡す。レイアウト・カラーパレット・タイポグラフィ・アニメーションを作り直し、汎用的なAIテンプレート風にせず高級な商用サイトらしく。作る前に、まったく異なるスタイルの提案を3つ出す。</p>
+    <pre id="promptText">Use these 6 websites as design references for my project. Rework the layout, color palette, typography and animations. No generic AI template look: it should feel like a premium commercial website. Before building anything, show me 3 proposals with very different styles.</pre>
+    <button class="copy-btn" id="copyBtn" type="button">プロンプトをコピー</button>
+  </section>
+</main>
+
+<footer>
+  個人製作・運営のページです。情報収集にAIを使用しているため、間違いや漏れがある場合があります。更新・メンテナンスは不定期です。<br>
+  <a href="https://p156.github.io/catalogs/">← 入口に戻る</a>
+</footer>
+
+<script>
+  document.getElementById('copyBtn').addEventListener('click', function(){
+    var text = document.getElementById('promptText').textContent;
+    var btn = this;
+    function done(){ btn.textContent = 'コピーしました ✓'; setTimeout(function(){ btn.textContent = 'プロンプトをコピー'; }, 2000); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch(e) { btn.textContent = 'コピーできませんでした'; }
+      document.body.removeChild(ta);
+    }
+  });
+</script>
+</body>
+</html>
